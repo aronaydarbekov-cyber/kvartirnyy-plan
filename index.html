@@ -511,7 +511,7 @@ function xrender(){
     $("i-pay").textContent=tg(a.first);$("i-sub").textContent="На "+dur(a.months)+" под "+pc(p.rate)+" годовых.";$("i-over").textContent=tg(a.int);$("i-total").textContent=tg(p.sum+a.int);
     if(p.lump>0||p.extra>0){
       $("i-note").textContent="Досрочно вносишь "+(p.lump>0?tg(p.lump)+" через "+dur(Math.round(p.at)):"")+(p.lump>0&&p.extra>0?" и ":"")+(p.extra>0?"по "+tg(p.extra)+" каждый месяц сверх платежа":"")+". Вот что это даёт.";
-      $("i-cmp").innerHTML=row("Сократить срок. Закроешь за "+dur(t.months)+", платёж прежний: "+tg(t.last),"","экономия "+tg(a.int-t.int),"g")+row("Уменьшить платёж. Закроешь за "+dur(m.months)++(p.extra>0?", платёж постепенно снижается":", платёж снизится до "+tg(m.last)),"","экономия "+tg(a.int-m.int),"g")+row("Разница между способами","",tg(Math.abs(m.int-t.int))+" в пользу «"+(t.int<=m.int?"срока":"платежа")+"»","");
+      $("i-cmp").innerHTML=row("Сократить срок. Закроешь за "+dur(t.months)+", платёж прежний: "+tg(t.last),"","экономия "+tg(a.int-t.int),"g")+row("Уменьшить платёж. Закроешь за "+dur(m.months)+(p.extra>0?", платёж постепенно снижается":", платёж снизится до "+tg(m.last)),"","экономия "+tg(a.int-m.int),"g")+row("Разница между способами","",tg(Math.abs(m.int-t.int))+" в пользу «"+(t.int<=m.int?"срока":"платежа")+"»","");
     }else{$("i-note").textContent="Впиши разовый взнос или сумму сверх платежа, и здесь появится сравнение.";$("i-cmp").innerHTML=""}}
   // вклад
   var vok=okx(["v-start","v-add","v-rate","v-months"])&&v.start>=0&&v.add>=0&&v.rate>=0&&v.rate<=200&&v.months>=1&&v.months<=600&&v.months===Math.round(v.months);
