@@ -41,15 +41,130 @@ button,input{font:inherit;color:inherit}
 .tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
 </style>
 <header class="top">
-  <h1>Квартирный план</h1>
-  <nav class="tabs" aria-label="Разделы">
-    <a href="#premia" id="tab-premia">Премия до 31 декабря</a>
-    <a href="#plan" id="tab-plan">Когда куплю</a>
-    <a href="#test" id="tab-test">Тест</a>
-  </nav>
+  <h1><a href="#home" style="color:inherit;text-decoration:none">Квартирный план</a></h1>
+  <nav class="tabs" aria-label="Навигация"><a href="#home" id="back">Все инструменты</a></nav>
 </header>
 
-<main id="view-premia">
+<main id="view-home">
+<style>
+.tools{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.tools a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);align-items:center}
+.tools b{font-family:var(--disp);font-size:clamp(16px,3.6vw,20px);font-weight:700}
+.tools span{color:var(--mute);grid-column:1}
+.tools i{grid-row:1/3;grid-column:2;font-style:normal;font-size:26px}
+.tools a:hover b{text-decoration:underline;text-decoration-color:var(--lit);text-decoration-thickness:3px}
+.tools em{font-style:normal;display:inline-block;white-space:nowrap;background:var(--lit);color:#14181a;font-size:13px;font-weight:600;padding:1px 7px;margin-left:8px;vertical-align:middle;font-family:var(--body)}
+</style>
+<p class="lead">Семь инструментов для тех, кто копит на своё жильё в Казахстане. Считают в тенге, работают без регистрации, цифры остаются на твоём телефоне.</p>
+<ul class="tools">
+<li><a href="#premia"><b>Премия государства<em id="home-days"></em></b><span>Сколько доложить в Отбасы банк до 31 декабря, чтобы забрать премию целиком</span><i aria-hidden="true">→</i></a></li>
+<li><a href="#plan"><b>Когда куплю квартиру</b><span>Месяц, в котором наберётся первый взнос, с ростом цен и процентами по вкладу</span><i aria-hidden="true">→</i></a></li>
+<li><a href="#ipoteka"><b>Ипотека и досрочное погашение</b><span>Платёж, переплата и что выгоднее: сократить срок или уменьшить платёж</span><i aria-hidden="true">→</i></a></li>
+<li><a href="#vklad"><b>Вклад</b><span>Сколько накопится с пополнениями и хватит ли государственной гарантии</span><i aria-hidden="true">→</i></a></li>
+<li><a href="#budget"><b>Бюджет 50/30/20</b><span>Куда уходит доход и сколько тенге не хватает до нормы накоплений</span><i aria-hidden="true">→</i></a></li>
+<li><a href="#game"><b>Игра «52 недели»</b><span>Накопи цель за год: недельные взносы, уровни и серия без пропусков</span><i aria-hidden="true">→</i></a></li>
+<li><a href="#test"><b>Тест: мой денежный тип</b><span>12 вопросов о привычках с деньгами и первый шаг для твоего типа</span><i aria-hidden="true">→</i></a></li>
+</ul>
+</main>
+
+<main id="view-ipoteka" hidden>
+<p class="lead">Посчитай платёж и переплату по ипотеке. Если есть свободные деньги, сравни два способа досрочного погашения на своих цифрах.</p>
+<div class="pg">
+<form class="form" id="iform" autocomplete="off">
+  <div class="f"><label for="i-sum">Сумма займа <span id="e-i-sum"></span></label><input id="i-sum" type="number" inputmode="numeric" min="0" step="100000"></div>
+  <div class="pair">
+    <div class="f"><label for="i-rate">Ставка, % годовых</label><input id="i-rate" type="number" inputmode="decimal" min="0" step="0.1"></div>
+    <div class="f"><label for="i-years">Срок, лет</label><input id="i-years" type="number" inputmode="numeric" min="1" max="50" step="1"></div>
+  </div>
+  <div class="pair">
+    <div class="f"><label for="i-lump">Разовый досрочный взнос <span id="e-i-lump"></span></label><input id="i-lump" type="number" inputmode="numeric" min="0" step="50000"></div>
+    <div class="f"><label for="i-at">Через сколько месяцев</label><input id="i-at" type="number" inputmode="numeric" min="1" step="1"></div>
+  </div>
+  <div class="f"><label for="i-extra">Сверх платежа каждый месяц <span id="e-i-extra"></span></label><input id="i-extra" type="number" inputmode="numeric" min="0" step="5000"></div>
+  <p class="hint">Платёж аннуитетный: одинаковый каждый месяц. Цифры при первом открытии — пример. Комиссии и страховку расчёт не учитывает.</p>
+</form>
+<section aria-live="polite">
+  <div class="res">
+    <div class="k">Платёж в месяц</div>
+    <div class="big" id="i-pay"></div>
+    <div class="sub" id="i-sub"></div>
+    <dl class="rows"><dt>Переплата без досрочных взносов</dt><dd class="num" id="i-over"></dd><dt>Всего вернёшь банку</dt><dd class="num" id="i-total"></dd></dl>
+  </div>
+</section>
+</div>
+<div class="sec"><h2>Досрочное погашение: два способа</h2><p id="i-note"></p>
+<div class="sc" id="i-cmp"></div></div>
+</main>
+
+<main id="view-vklad" hidden>
+<p class="lead">Сколько будет на вкладе, если пополнять его каждый месяц. Проценты прибавляются к сумме раз в месяц.</p>
+<div class="pg">
+<form class="form" id="vform" autocomplete="off">
+  <div class="f"><label for="v-start">Сумма сейчас <span id="e-v-start"></span></label><input id="v-start" type="number" inputmode="numeric" min="0" step="50000"></div>
+  <div class="f"><label for="v-add">Пополнение в месяц <span id="e-v-add"></span></label><input id="v-add" type="number" inputmode="numeric" min="0" step="5000"></div>
+  <div class="pair">
+    <div class="f"><label for="v-rate">Ставка, % годовых</label><input id="v-rate" type="number" inputmode="decimal" min="0" step="0.1"></div>
+    <div class="f"><label for="v-months">Срок, месяцев</label><input id="v-months" type="number" inputmode="numeric" min="1" max="600" step="1"></div>
+  </div>
+  <p class="hint">Цифры при первом открытии — пример. Ставку смотри в договоре своего вклада.</p>
+</form>
+<section aria-live="polite">
+  <div class="res">
+    <div class="k">Будет на вкладе</div>
+    <div class="big" id="v-end"></div>
+    <div class="sub" id="v-sub"></div>
+    <dl class="rows"><dt>Внесёшь сам</dt><dd class="num" id="v-own"></dd><dt>Добавят проценты</dt><dd class="num" id="v-int"></dd></dl>
+  </div>
+  <p class="src" id="v-guar"></p>
+</section>
+</div>
+<div class="sec"><h2>По годам</h2><div class="sc" id="v-years"></div></div>
+</main>
+
+<main id="view-budget" hidden>
+<p class="lead">Правило 50/30/20: до половины дохода на обязательное, до 30% на желания, от 20% в накопления. Впиши свои суммы за месяц.</p>
+<div class="pg">
+<form class="form" id="bform" autocomplete="off">
+  <div class="f"><label for="b-inc">Доход за месяц <span id="e-b-inc"></span></label><input id="b-inc" type="number" inputmode="numeric" min="0" step="10000"></div>
+  <div class="f"><label for="b-need">Обязательное: жильё, еда, транспорт, связь <span id="e-b-need"></span></label><input id="b-need" type="number" inputmode="numeric" min="0" step="5000"></div>
+  <div class="f"><label for="b-want">Желания: кафе, одежда, развлечения <span id="e-b-want"></span></label><input id="b-want" type="number" inputmode="numeric" min="0" step="5000"></div>
+  <div class="f"><label for="b-save">Накопления: вклад, депозит <span id="e-b-save"></span></label><input id="b-save" type="number" inputmode="numeric" min="0" step="5000"></div>
+  <p class="hint">Цифры при первом открытии — пример. Это ориентир, а не закон: при небольшом доходе обязательное часто больше половины.</p>
+</form>
+<section aria-live="polite">
+  <div class="res">
+    <div class="k">В накопления уходит</div>
+    <div class="big" id="b-big"></div>
+    <div class="sub" id="b-sub"></div>
+  </div>
+  <div class="sc" id="b-rows" style="margin-top:16px"></div>
+</section>
+</div>
+</main>
+
+<main id="view-game" hidden>
+<style>
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:14px}
+.weeks button{padding:8px 4px;background:var(--card);border:1px solid var(--line);color:var(--ink);cursor:pointer;font:13px/1.25 var(--body);font-variant-numeric:tabular-nums;text-align:center}
+.weeks button b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.weeks button[aria-pressed="true"]{background:var(--lit);border-color:var(--ink);color:#14181a}
+.weeks button[aria-pressed="true"] b{color:#14181a}
+.gstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}
+.gstat div{border-top:2px solid var(--ink);padding-top:6px}.gstat span{display:block;font-size:13px;color:var(--mute)}.gstat b{font-family:var(--disp);font-size:20px}
+</style>
+<p class="lead">52 недели — 52 взноса. Деньги за неделю отложены — нажми на неё. Неделя пропущена — серия начнётся заново.</p>
+<form class="form" id="gform" autocomplete="off" style="max-width:520px">
+  <div class="f"><label for="g-goal">Цель за год <span id="e-g-goal"></span></label><input id="g-goal" type="number" inputmode="numeric" min="0" step="50000"></div>
+  <div class="f"><label for="g-mode">Как вносить</label>
+  <select id="g-mode" style="width:100%;margin-top:4px;padding:10px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--ink);border-radius:0;font:inherit"><option value="2">По нарастающей: начать с малого</option><option value="1">Поровну каждую неделю</option></select></div>
+</form>
+<div class="gstat"><div><span>Накоплено</span><b id="g-sum"></b></div><div><span>Уровень</span><b id="g-lvl"></b></div><div><span>Серия без пропусков</span><b id="g-run"></b></div><div><span>Звание</span><b id="g-rank" style="font-size:16px"></b></div></div>
+<div class="bar" id="g-bar" aria-hidden="true"></div>
+<div class="weeks" id="weeks"></div>
+<p class="note">Сумма недели в режиме «по нарастающей» растёт равномерно: первая неделя самая лёгкая, последняя самая большая. Отметки хранятся в этом браузере.</p>
+</main>
+
+<main id="view-premia" hidden>
 <style>
 .pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
 @media (max-width:820px){.pg{grid-template-columns:minmax(0,1fr)}}
@@ -247,7 +362,8 @@ footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);font-si
 var DEF={price:20000000,dp:20,have:1200000,m:150000,dep:14,grow:10,rate:18,years:20};
 var KEY="kvplan.v1", MONTHS=["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
 var PDEF={paid:500000,carry:0,limit:865000};
-var S={inp:Object.assign({},DEF),log:[],ans:{},pr:Object.assign({},PDEF)};
+var XDEF={ip:{sum:20000000,rate:18,years:20,lump:1000000,at:12,extra:0},vk:{start:1000000,add:100000,rate:14,months:24},bg:{inc:410000,need:245000,want:76500,save:80000},gm:{goal:1000000,mode:2,done:[]}};
+var S={inp:Object.assign({},DEF),log:[],ans:{},pr:Object.assign({},PDEF),ip:Object.assign({},XDEF.ip),vk:Object.assign({},XDEF.vk),bg:Object.assign({},XDEF.bg),gm:{goal:1000000,mode:2,done:[]}};
 var $=function(id){return document.getElementById(id)};
 var nf=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0});
 function tg(x){return nf.format(Math.round(x))+" ₸"}
@@ -275,7 +391,7 @@ function pc(x){return (Math.round(x*10)/10).toString().replace(".",",").replace(
 function ax(v){return v>=1e6?(Math.round(v/1e5)/10).toString().replace(".",",")+" млн":v>=1e3?Math.round(v/1e3)+" тыс.":Math.round(v).toString()}
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("savenote").textContent="Этот браузер не сохраняет данные: после закрытия страницы цифры вернутся к примеру."}}
-function load(d){try{var o=d&&d.inp?d:JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.inp){S.inp=Object.assign({},DEF,o.inp);S.log=o.log||[];S.ans=o.ans||{};S.pr=Object.assign({},PDEF,o.pr||{})}}catch(e){}}
+function load(d){try{var o=d&&d.inp?d:JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.inp){S.inp=Object.assign({},DEF,o.inp);S.log=o.log||[];S.ans=o.ans||{};S.pr=Object.assign({},PDEF,o.pr||{});["ip","vk","bg"].forEach(function(k){S[k]=Object.assign({},XDEF[k],o[k]||{})});S.gm=Object.assign({goal:1000000,mode:2,done:[]},o.gm||{});if(!Array.isArray(S.gm.done))S.gm.done=[]}}catch(e){}}
 
 function readInputs(){Object.keys(DEF).forEach(function(k){RAW[k]=$(k).value.trim();var v=parseFloat(RAW[k]);S.inp[k]=isFinite(v)?v:0})}
 function fillInputs(){Object.keys(DEF).forEach(function(k){$(k).value=S.inp[k];RAW[k]=String(S.inp[k])})}
@@ -343,7 +459,7 @@ function render(){
 }
 function logs(){
   var lg="";S.log.slice(-5).reverse().forEach(function(e){lg+='<li><span>'+new Date(e.t).toLocaleDateString("ru-RU")+'</span><span class="num">+'+tg(e.a)+'</span></li>'});
-  $("log").innerHTML=lg;$("undo").hidden=!S.log.length;try{$("code").value=btoa(unescape(encodeURIComponent(JSON.stringify({inp:S.inp,log:S.log,pr:S.pr}))))}catch(e){}
+  $("log").innerHTML=lg;$("undo").hidden=!S.log.length;try{$("code").value=btoa(unescape(encodeURIComponent(JSON.stringify({inp:S.inp,log:S.log,pr:S.pr,ip:S.ip,vk:S.vk,bg:S.bg,gm:S.gm}))))}catch(e){}
 }
 
 // Премия государства
@@ -365,6 +481,65 @@ function premia(){
     $("p-sub").textContent="Это максимум премии за год. Всё, что внесено сверх лимита, получит премию в следующем году.";}
   $("p-now").textContent=tg(r.now);$("p-max").textContent=tg(r.max);
   for(var j=0;j<20;j++)bar+='<i'+(j<Math.floor(share*20+1e-9)?' class="on"':'')+'></i>';$("p-bar").innerHTML=bar;
+}
+
+// Ипотека, вклад, бюджет, игра
+var XF={ip:["sum","rate","years","lump","at","extra"],vk:["start","add","rate","months"],bg:["inc","need","want","save"]},XP={ip:"i-",vk:"v-",bg:"b-"},XR={};
+function fillX(){Object.keys(XF).forEach(function(g){XF[g].forEach(function(k){$(XP[g]+k).value=S[g][k];XR[XP[g]+k]=String(S[g][k])})});$("g-goal").value=S.gm.goal;XR["g-goal"]=String(S.gm.goal);$("g-mode").value=String(S.gm.mode)}
+function readX(){Object.keys(XF).forEach(function(g){XF[g].forEach(function(k){var id=XP[g]+k;XR[id]=$(id).value.trim();var v=parseFloat(XR[id]);S[g][k]=isFinite(v)?v:0})});XR["g-goal"]=$("g-goal").value.trim();var gv=parseFloat(XR["g-goal"]);S.gm.goal=isFinite(gv)?gv:0;S.gm.mode=$("g-mode").value==="1"?1:2}
+function okx(ids){return ids.every(function(id){return XR[id]!==""&&isFinite(parseFloat(XR[id]))&&Math.abs(parseFloat(XR[id]))<=1e12})}
+function ann(P,r,n){return r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
+// mode: 0 без досрочных, 1 сократить срок, 2 уменьшить платёж
+function loan(p,mode){
+  var r=p.rate/100/12,n=Math.round(p.years*12),bal=p.sum,pm=ann(bal,r,n),first=pm,int=0,k=0,last=pm;
+  while(bal>0.5&&k<1200){k++;var it=bal*r,pr=Math.min(bal,pm-it);if(pr<=0)return null;int+=it;bal-=pr;last=pm;
+    if(mode&&bal>0.5){var ex=p.extra+(k===p.at?p.lump:0);if(ex>0){bal=Math.max(0,bal-ex);if(mode===2&&bal>0.5&&n-k>0)pm=ann(bal,r,n-k)}}}
+  return {months:k,int:int,first:first,last:last};
+}
+window.__loan=loan;
+function dep(v){var r=v.rate/100/12,s=v.start,ys=[];for(var k=1;k<=v.months;k++){s=s*(1+r)+v.add;if(k%12===0||k===v.months)ys.push({k:k,s:s})}return {end:s,own:v.start+v.add*v.months,ys:ys}}
+window.__dep=dep;
+function wk(n){var g=S.gm.goal;return S.gm.mode===1?g/52:g*n/1378}
+function row(t,m,d,c){return '<div><span class="t">'+t+'</span><span class="mo">'+m+'</span><span class="d '+(c||"")+'">'+d+'</span></div>'}
+function xrender(){
+  var p=S.ip,v=S.vk,b=S.bg,g=S.gm,e=function(id,x){$(id).textContent=short(x)};
+  e("e-i-sum",p.sum);e("e-i-lump",p.lump);e("e-i-extra",p.extra);e("e-v-start",v.start);e("e-v-add",v.add);e("e-b-inc",b.inc);e("e-b-need",b.need);e("e-b-want",b.want);e("e-b-save",b.save);e("e-g-goal",g.goal);
+  // ипотека
+  var iok=okx(["i-sum","i-rate","i-years","i-lump","i-at","i-extra"])&&p.sum>0&&p.rate>=0&&p.rate<=200&&p.years>=1&&p.years<=50&&p.lump>=0&&p.extra>=0&&p.at>=1;
+  if(!iok){$("i-pay").textContent="Заполни поля";$("i-sub").textContent="Сумма больше 0, ставка от 0 до 200%, срок от 1 до 50 лет, остальное от 0.";$("i-over").textContent=$("i-total").textContent="—";$("i-cmp").innerHTML="";$("i-note").textContent=""}
+  else{var a=loan(p,0),t=loan(p,1),m=loan(p,2);
+    $("i-pay").textContent=tg(a.first);$("i-sub").textContent="На "+dur(a.months)+" под "+pc(p.rate)+" годовых.";$("i-over").textContent=tg(a.int);$("i-total").textContent=tg(p.sum+a.int);
+    if(p.lump>0||p.extra>0){
+      $("i-note").textContent="Досрочно вносишь "+(p.lump>0?tg(p.lump)+" через "+dur(Math.round(p.at)):"")+(p.lump>0&&p.extra>0?" и ":"")+(p.extra>0?"по "+tg(p.extra)+" каждый месяц сверх платежа":"")+". Вот что это даёт.";
+      $("i-cmp").innerHTML=row("Сократить срок. Закроешь за "+dur(t.months)+", платёж прежний: "+tg(t.last),"","экономия "+tg(a.int-t.int),"g")+row("Уменьшить платёж. Закроешь за "+dur(m.months)++(p.extra>0?", платёж постепенно снижается":", платёж снизится до "+tg(m.last)),"","экономия "+tg(a.int-m.int),"g")+row("Разница между способами","",tg(Math.abs(m.int-t.int))+" в пользу «"+(t.int<=m.int?"срока":"платежа")+"»","");
+    }else{$("i-note").textContent="Впиши разовый взнос или сумму сверх платежа, и здесь появится сравнение.";$("i-cmp").innerHTML=""}}
+  // вклад
+  var vok=okx(["v-start","v-add","v-rate","v-months"])&&v.start>=0&&v.add>=0&&v.rate>=0&&v.rate<=200&&v.months>=1&&v.months<=600&&v.months===Math.round(v.months);
+  if(!vok){$("v-end").textContent="Заполни поля";$("v-sub").textContent="Суммы от 0, ставка от 0 до 200%, срок от 1 до 600 целых месяцев.";$("v-own").textContent=$("v-int").textContent="—";$("v-guar").textContent="";$("v-years").innerHTML=""}
+  else{var d=dep(v),h="";$("v-end").textContent=tg(d.end);$("v-sub").textContent="Через "+dur(v.months)+" при ставке "+pc(v.rate)+" годовых.";$("v-own").textContent=tg(d.own);$("v-int").textContent=tg(d.end-d.own);
+    $("v-guar").textContent=(d.end>20e6?"Сумма больше предела государственной гарантии. ":d.end>10e6?"Сумма больше 10 млн ₸: гарантия покрывает её целиком только на сберегательном вкладе. ":"Сумма в пределах государственной гарантии. ")+"Фонд гарантирования депозитов возвращает до 20 млн ₸ по сберегательным вкладам в тенге и до 10 млн ₸ по другим вкладам в тенге, всего не больше 20 млн ₸ на человека в одном банке. Большую сумму лучше разделить между банками.";
+    d.ys.forEach(function(y){h+=row("Через "+dur(y.k),"",tg(y.s),"")});$("v-years").innerHTML=h}
+  // бюджет
+  var bok=okx(["b-inc","b-need","b-want","b-save"])&&b.inc>0&&b.need>=0&&b.want>=0&&b.save>=0;
+  if(!bok){$("b-big").textContent="Заполни поля";$("b-sub").textContent="Доход больше 0, расходы от 0.";$("b-rows").innerHTML=""}
+  else{var sh=function(x){return Math.round(x/b.inc*1000)/10},rest=b.inc-b.need-b.want-b.save,gap=.2*b.inc-b.save,hb="";
+    $("b-big").textContent=pc(sh(b.save));
+    $("b-sub").textContent=gap>0?"До ориентира 20% не хватает "+tg(gap)+" в месяц.":"Ориентир 20% выполнен: откладываешь на "+tg(-gap)+" больше нормы.";
+    hb+=row("Обязательное: "+tg(b.need)+" при ориентире до "+tg(.5*b.inc),"",pc(sh(b.need))+(b.need>.5*b.inc?", выше на "+tg(b.need-.5*b.inc):", в норме"),b.need>.5*b.inc?"b":"g");
+    hb+=row("Желания: "+tg(b.want)+" при ориентире до "+tg(.3*b.inc),"",pc(sh(b.want))+(b.want>.3*b.inc?", выше на "+tg(b.want-.3*b.inc):", в норме"),b.want>.3*b.inc?"b":"g");
+    hb+=row("Накопления: "+tg(b.save)+" при ориентире от "+tg(.2*b.inc),"",pc(sh(b.save))+(gap>0?", ниже на "+tg(gap):", в норме"),gap>0?"b":"g");
+    hb+=row(rest>=0?"Не распределено":"Расходы больше дохода","",tg(Math.abs(rest)),rest<0?"b":"");
+    $("b-rows").innerHTML=hb}
+  // игра
+  var gok=okx(["g-goal"])&&g.goal>0,hw="",sum=0,top=0,run=0;
+  if(gok){for(var n=1;n<=52;n++){var on=g.done.indexOf(n)>=0;if(on){sum+=wk(n);top=n}hw+='<button type="button" data-w="'+n+'" aria-pressed="'+on+'"><b>неделя '+n+'</b>'+nf.format(Math.round(wk(n)))+'</button>'}
+    for(var q=top;q>=1&&g.done.indexOf(q)>=0;q--)run++;
+    var share=Math.min(1,sum/g.goal),lv=Math.min(10,Math.floor(share*10+1e-9)),bar="";
+    $("g-sum").textContent=tg(sum);$("g-lvl").textContent=lv+" из 10";$("g-run").textContent=run+" "+pl(run,"неделя","недели","недель");
+    $("g-rank").textContent=share>=1?"Цель взята":share>=.75?"Финишная прямая":share>=.5?"Экватор пройден":share>=.25?"Разгон взят":sum>0?"Старт дан":"Старт впереди";
+    for(var j=0;j<20;j++)bar+='<i'+(j<Math.floor(share*20+1e-9)?' class="on"':'')+'></i>';$("g-bar").innerHTML=bar;$("weeks").innerHTML=hw}
+  else{$("g-sum").textContent=$("g-lvl").textContent=$("g-run").textContent="—";$("g-rank").textContent="Впиши цель";$("g-bar").innerHTML="";$("weeks").innerHTML=""}
+  var nd=new Date(),dd=Math.max(0,Math.ceil((new Date(nd.getFullYear(),11,31,23,59,59)-nd)/864e5));$("home-days").textContent="осталось "+dd+" "+pl(dd,"день","дня","дней");
 }
 
 // Тест
@@ -402,23 +577,26 @@ function result(){
   h+='<p><a href="#plan" style="color:var(--ink);font-weight:600">Посчитать, когда наберётся твой взнос</a></p>';
   $("out").innerHTML=h;$("out").hidden=false;
 }
+var VIEWS=["home","premia","plan","ipoteka","vklad","budget","game","test"];
 function route(){
-  var v=location.hash==="#test"?"test":location.hash==="#plan"?"plan":"premia";
-  ["premia","plan","test"].forEach(function(n){$("view-"+n).hidden=n!==v;if(n===v)$("tab-"+n).setAttribute("aria-current","page");else $("tab-"+n).removeAttribute("aria-current")});
+  var v=location.hash.replace("#","");if(VIEWS.indexOf(v)<0)v="home";
+  VIEWS.forEach(function(n){$("view-"+n).hidden=n!==v});$("back").hidden=v==="home";window.scrollTo(0,0);
 }
 function start(d){
-  load(d);fillInputs();fillP();route();premia();render();quiz();
+  load(d);fillInputs();fillP();fillX();route();premia();render();xrender();quiz();
+  ["iform","vform","bform","gform"].forEach(function(f){$(f).addEventListener("input",function(){readX();xrender();save()});$(f).addEventListener("submit",function(e){e.preventDefault()})});
+  $("weeks").addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;var n=+bt.getAttribute("data-w"),ix=S.gm.done.indexOf(n);if(ix>=0)S.gm.done.splice(ix,1);else S.gm.done.push(n);xrender();save();var nb=document.querySelector('#weeks button[data-w="'+n+'"]');if(nb)nb.focus()});
   $("pform").addEventListener("input",function(){readP();premia();save()});$("pform").addEventListener("submit",function(e){e.preventDefault()});
   $("form").addEventListener("input",function(){readInputs();render();save()});
   $("form").addEventListener("submit",function(e){e.preventDefault()});
   $("tr").addEventListener("submit",function(e){e.preventDefault();var a=parseFloat($("add").value);if(!(a>0)||a>1e12)return;
     S.inp.have+=a;S.log.push({t:Date.now(),a:a});$("add").value="";fillInputs();render();save()});
   var armed=0;$("reset").addEventListener("click",function(){if(Date.now()-armed>4000){armed=Date.now();$("keepmsg").textContent="Нажми ещё раз в течение 4 секунд: все твои цифры и взносы будут стёрты.";return}
-    armed=0;S.inp=Object.assign({},DEF);S.log=[];S.pr=Object.assign({},PDEF);fillInputs();fillP();premia();render();save();$("keepmsg").textContent="Данные стёрты, в полях снова пример."});
+    armed=0;S.inp=Object.assign({},DEF);S.log=[];S.pr=Object.assign({},PDEF);["ip","vk","bg"].forEach(function(k){S[k]=Object.assign({},XDEF[k])});S.gm={goal:1000000,mode:2,done:[]};fillInputs();fillP();fillX();premia();render();xrender();save();$("keepmsg").textContent="Данные стёрты, в полях снова пример."});
   $("undo").addEventListener("click",function(){var e=S.log.pop();if(!e)return;S.inp.have=Math.max(0,S.inp.have-e.a);fillInputs();render();save()});
   $("copy").addEventListener("click",function(){var c=$("code");c.select();var done=function(){$("keepmsg").textContent="Код скопирован. Вставь его в заметки."},fail=function(){$("keepmsg").textContent="Не получилось скопировать сам: выдели код в поле и скопируй вручную."};
     try{navigator.clipboard.writeText(c.value).then(done,fail)}catch(e){fail()}});
-  $("paste").addEventListener("click",function(){try{var o=JSON.parse(decodeURIComponent(escape(atob($("incode").value.replace(/\s+/g,"")))));if(!o||!o.inp)throw 0;S.inp=Object.assign({},DEF,o.inp);S.log=Array.isArray(o.log)?o.log:[];S.pr=Object.assign({},PDEF,o.pr||{});fillInputs();fillP();premia();render();save();$("incode").value="";$("keepmsg").textContent="Данные загружены."}catch(e){$("keepmsg").textContent="Код не подошёл. Вставь в нижнее поле код целиком, без лишних символов."}});
+  $("paste").addEventListener("click",function(){try{var o=JSON.parse(decodeURIComponent(escape(atob($("incode").value.replace(/\s+/g,"")))));if(!o||!o.inp)throw 0;S.inp=Object.assign({},DEF,o.inp);S={inp:S.inp,log:S.log,ans:S.ans,pr:S.pr,ip:S.ip,vk:S.vk,bg:S.bg,gm:S.gm};load(o);fillInputs();fillP();fillX();premia();render();xrender();save();$("incode").value="";$("keepmsg").textContent="Данные загружены."}catch(e){$("keepmsg").textContent="Код не подошёл. Вставь в нижнее поле код целиком, без лишних символов."}});
   $("quiz").addEventListener("change",function(e){var m=/^q(\d+)$/.exec(e.target.name||"");if(!m)return;S.ans[+m[1]]=+e.target.value;result();save();
     if(!$("out").hidden)$("out").scrollIntoView({behavior:"smooth",block:"start"})});
   window.addEventListener("hashchange",function(){route();render()});var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(render,150)});
