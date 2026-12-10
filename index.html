@@ -55,12 +55,13 @@ button,input{font:inherit;color:inherit}
 .tools a:hover b{text-decoration:underline;text-decoration-color:var(--lit);text-decoration-thickness:3px}
 .tools em{font-style:normal;display:inline-block;white-space:nowrap;background:var(--lit);color:#14181a;font-size:13px;font-weight:600;padding:1px 7px;margin-left:8px;vertical-align:middle;font-family:var(--body)}
 </style>
-<p class="lead">Семь инструментов для тех, кто копит на своё жильё в Казахстане. Считают в тенге, работают без регистрации, цифры остаются на твоём телефоне.</p>
+<p class="lead">Восемь инструментов для тех, кто копит на своё жильё в Казахстане. Считают в тенге, работают без регистрации, цифры остаются на твоём телефоне.</p>
 <ul class="tools">
 <li><a href="#premia"><b>Премия государства<em id="home-days"></em></b><span>Сколько доложить в Отбасы банк до 31 декабря, чтобы забрать премию целиком</span><i aria-hidden="true">→</i></a></li>
 <li><a href="#plan"><b>Когда куплю квартиру</b><span>Месяц, в котором наберётся первый взнос, с ростом цен и процентами по вкладу</span><i aria-hidden="true">→</i></a></li>
 <li><a href="#ipoteka"><b>Ипотека и досрочное погашение</b><span>Платёж, переплата и что выгоднее: сократить срок или уменьшить платёж</span><i aria-hidden="true">→</i></a></li>
 <li><a href="#vklad"><b>Вклад</b><span>Сколько накопится с пополнениями и хватит ли государственной гарантии</span><i aria-hidden="true">→</i></a></li>
+<li><a href="#zp"><b>Зарплата на руки</b><span>Сколько останется от оклада после пенсионных взносов, медстраховки и налога в 2026 году</span><i aria-hidden="true">→</i></a></li>
 <li><a href="#budget"><b>Бюджет 50/30/20</b><span>Куда уходит доход и сколько тенге не хватает до нормы накоплений</span><i aria-hidden="true">→</i></a></li>
 <li><a href="#game"><b>Игра «52 недели»</b><span>Накопи цель за год: недельные взносы, уровни и серия без пропусков</span><i aria-hidden="true">→</i></a></li>
 <li><a href="#test"><b>Тест: мой денежный тип</b><span>12 вопросов о привычках с деньгами и первый шаг для твоего типа</span><i aria-hidden="true">→</i></a></li>
@@ -119,6 +120,26 @@ button,input{font:inherit;color:inherit}
 </section>
 </div>
 <div class="sec"><h2>По годам</h2><div class="sc" id="v-years"></div></div>
+</main>
+
+<main id="view-zp" hidden>
+<p class="lead">Впиши оклад по договору и узнай, сколько придёт на карту и куда уходит остальное. Правила 2026 года.</p>
+<div class="pg">
+<form class="form" id="zform" autocomplete="off">
+  <div class="f"><label for="z-gross">Оклад до удержаний, в месяц <span id="e-z-gross"></span></label><input id="z-gross" type="number" inputmode="numeric" min="0" step="10000"></div>
+  <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input id="z-ded" type="checkbox" style="margin-top:4px;accent-color:var(--ink)"><span>Применяется базовый вычет 30 МРП (129 750 ₸). Его дают по заявлению на основном месте работы.</span></label>
+  <p class="hint">Цифра при первом открытии — пример. Расчёт для работника по трудовому договору, резидента, без льгот и других вычетов.</p>
+</form>
+<section aria-live="polite">
+  <div class="res">
+    <div class="k">На руки</div>
+    <div class="big" id="z-net"></div>
+    <div class="sub" id="z-sub"></div>
+    <dl class="rows"><dt>Пенсионные взносы, 10%</dt><dd class="num" id="z-opv"></dd><dt>Медстраховка, 2%</dt><dd class="num" id="z-osms"></dd><dt>Подоходный налог</dt><dd class="num" id="z-ipn"></dd></dl>
+  </div>
+  <p class="src">Правила 2026 года: пенсионные взносы 10% (с суммы до 50 минимальных зарплат), взнос на медстрахование 2% (с суммы до 20 минимальных зарплат), вычет 30 МРП, подоходный налог 10%, а с годового облагаемого дохода выше 8 500 МРП — 15%. МРП 4 325 ₸, минимальная зарплата 85 000 ₸. Расчёт считает, что оклад одинаковый весь год. Точную сумму смотри в расчётном листке.</p>
+</section>
+</div>
 </main>
 
 <main id="view-budget" hidden>
@@ -362,7 +383,7 @@ footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);font-si
 var DEF={price:20000000,dp:20,have:1200000,m:150000,dep:14,grow:10,rate:18,years:20};
 var KEY="kvplan.v1", MONTHS=["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
 var PDEF={paid:500000,carry:0,limit:865000};
-var XDEF={ip:{sum:20000000,rate:18,years:20,lump:1000000,at:12,extra:0},vk:{start:1000000,add:100000,rate:14,months:24},bg:{inc:410000,need:245000,want:76500,save:80000},gm:{goal:1000000,mode:2,done:[]}};
+var XDEF={ip:{sum:20000000,rate:18,years:20,lump:1000000,at:12,extra:0},vk:{start:1000000,add:100000,rate:14,months:24},bg:{inc:410000,need:245000,want:76500,save:80000},gm:{goal:1000000,mode:2,done:[]},zp:{gross:300000,ded:true}};
 var S={inp:Object.assign({},DEF),log:[],ans:{},pr:Object.assign({},PDEF),ip:Object.assign({},XDEF.ip),vk:Object.assign({},XDEF.vk),bg:Object.assign({},XDEF.bg),gm:{goal:1000000,mode:2,done:[]}};
 var $=function(id){return document.getElementById(id)};
 var nf=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0});
@@ -391,7 +412,7 @@ function pc(x){return (Math.round(x*10)/10).toString().replace(".",",").replace(
 function ax(v){return v>=1e6?(Math.round(v/1e5)/10).toString().replace(".",",")+" млн":v>=1e3?Math.round(v/1e3)+" тыс.":Math.round(v).toString()}
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("savenote").textContent="Этот браузер не сохраняет данные: после закрытия страницы цифры вернутся к примеру."}}
-function load(d){try{var o=d&&d.inp?d:JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.inp){S.inp=Object.assign({},DEF,o.inp);S.log=o.log||[];S.ans=o.ans||{};S.pr=Object.assign({},PDEF,o.pr||{});["ip","vk","bg"].forEach(function(k){S[k]=Object.assign({},XDEF[k],o[k]||{})});S.gm=Object.assign({goal:1000000,mode:2,done:[]},o.gm||{});if(!Array.isArray(S.gm.done))S.gm.done=[]}}catch(e){}}
+function load(d){try{var o=d&&d.inp?d:JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.inp){S.inp=Object.assign({},DEF,o.inp);S.log=o.log||[];S.ans=o.ans||{};S.pr=Object.assign({},PDEF,o.pr||{});["ip","vk","bg"].forEach(function(k){S[k]=Object.assign({},XDEF[k],o[k]||{})});S.gm=Object.assign({goal:1000000,mode:2,done:[]},o.gm||{});if(!Array.isArray(S.gm.done))S.gm.done=[];S.zp=Object.assign({},XDEF.zp,o.zp||{})}}catch(e){}}
 
 function readInputs(){Object.keys(DEF).forEach(function(k){RAW[k]=$(k).value.trim();var v=parseFloat(RAW[k]);S.inp[k]=isFinite(v)?v:0})}
 function fillInputs(){Object.keys(DEF).forEach(function(k){$(k).value=S.inp[k];RAW[k]=String(S.inp[k])})}
@@ -542,6 +563,15 @@ function xrender(){
   var nd=new Date(),dd=Math.max(0,Math.ceil((new Date(nd.getFullYear(),11,31,23,59,59)-nd)/864e5));$("home-days").textContent="осталось "+dd+" "+pl(dd,"день","дня","дней");
 }
 
+// Зарплата 2026
+var MRP=4325,MZP=85000;
+function zp(g,ded){var opv=.1*Math.min(g,50*MZP),osms=.02*Math.min(g,20*MZP),base=Math.max(0,g-opv-osms-(ded?30*MRP:0)),yb=base*12,lim=8500*MRP,ipn=(.1*Math.min(yb,lim)+.15*Math.max(0,yb-lim))/12;return {opv:opv,osms:osms,ipn:ipn,net:g-opv-osms-ipn}}
+window.__zp=zp;
+function zrender(){var raw=$("z-gross").value.trim(),g=parseFloat(raw);$("e-z-gross").textContent=short(g);
+  if(raw===""||!(g>0)||g>1e12){$("z-net").textContent="Впиши оклад";$("z-sub").textContent="Оклад должен быть больше 0.";$("z-opv").textContent=$("z-osms").textContent=$("z-ipn").textContent="—";return}
+  var r=zp(g,$("z-ded").checked);$("z-net").textContent=tg(r.net);$("z-sub").textContent="Удержано "+tg(g-r.net)+", это "+pc((g-r.net)/g*100)+" оклада. За год в пенсионный фонд уйдёт "+tg(r.opv*12)+".";
+  $("z-opv").textContent=tg(r.opv);$("z-osms").textContent=tg(r.osms);$("z-ipn").textContent=tg(r.ipn)}
+
 // Тест
 var Q=[
 ["Пришла зарплата. Что ты делаешь первым делом?","Перевожу часть на вклад, остальное распределяю.","Покупаю то, что давно хотелось.","Ничего особенного: деньги просто лежат на карте.","Сразу отправляю почти всё в накопления и стараюсь не трогать."],
@@ -577,13 +607,15 @@ function result(){
   h+='<p><a href="#plan" style="color:var(--ink);font-weight:600">Посчитать, когда наберётся твой взнос</a></p>';
   $("out").innerHTML=h;$("out").hidden=false;
 }
-var VIEWS=["home","premia","plan","ipoteka","vklad","budget","game","test"];
+var VIEWS=["home","premia","plan","ipoteka","vklad","zp","budget","game","test"];
 function route(){
   var v=location.hash.replace("#","");if(VIEWS.indexOf(v)<0)v="home";
   VIEWS.forEach(function(n){$("view-"+n).hidden=n!==v});$("back").hidden=v==="home";window.scrollTo(0,0);
 }
 function start(d){
   load(d);fillInputs();fillP();fillX();route();premia();render();xrender();quiz();
+  S.zp=Object.assign({},XDEF.zp,S.zp||{});$("z-gross").value=S.zp.gross;$("z-ded").checked=!!S.zp.ded;zrender();
+  $("zform").addEventListener("input",function(){var v=parseFloat($("z-gross").value);S.zp={gross:isFinite(v)?v:0,ded:$("z-ded").checked};zrender();save()});$("zform").addEventListener("submit",function(e){e.preventDefault()});
   ["iform","vform","bform","gform"].forEach(function(f){$(f).addEventListener("input",function(){readX();xrender();save()});$(f).addEventListener("submit",function(e){e.preventDefault()})});
   $("weeks").addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;var n=+bt.getAttribute("data-w"),ix=S.gm.done.indexOf(n);if(ix>=0)S.gm.done.splice(ix,1);else S.gm.done.push(n);xrender();save();var nb=document.querySelector('#weeks button[data-w="'+n+'"]');if(nb)nb.focus()});
   $("pform").addEventListener("input",function(){readP();premia();save()});$("pform").addEventListener("submit",function(e){e.preventDefault()});
